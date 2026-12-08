@@ -149,7 +149,16 @@
         <li><strong>裝置或其他 ID：</strong>例如 Android 廣告 ID、應用程式組 ID（App set ID），以及（如適用）與裝置上已登入帳號相關的其他識別碼。</li>
       </ul>
       <p><strong>用途：</strong>廣告、分析與防詐騙。</p>
-      <p><strong>個人化廣告：</strong>Google 可能依廣告 ID 顯示個人化廣告。您可隨時在裝置設定中重設或停用廣告 ID，方法請見本節最後的「重設或停用廣告 ID」。</p>
+      <p><strong>個人化廣告：</strong>Google 可能依廣告 ID 顯示個人化廣告（疑似在美國的裝置除外，請見下方「<a href="#zh-hant-rdp">疑似在美國的裝置（受限資料處理）</a>」）。您可隨時在裝置設定中重設或停用廣告 ID，方法請見本節最後的「重設或停用廣告 ID」。</p>
+      <p id="zh-hant-rdp"><strong>疑似在美國的裝置（受限資料處理）：</strong>如果您的裝置看起來可能在美國，本遊戲會在廣告請求中要求 Google 採用「受限資料處理」（Restricted Data Processing，RDP）。在受限資料處理下，Google 不會顯示個人化廣告，並以服務供應商的身分處理資料。詳見 Google 說明頁「<a href="https://business.safety.google/rdp/" rel="noopener noreferrer">Restricted Data Processing</a>」。做法如下：</p>
+      <ul>
+        <li><strong>判斷方式：</strong>裝置的地區設定是美國、系統時區在 UTC−10 到 UTC−4 之間，或讀不到地區或時區設定時，本遊戲都會要求受限資料處理。</li>
+        <li><strong>判斷範圍：</strong>這個判斷刻意放寬，所以加拿大、墨西哥、中南美洲等時區相近地區的裝置也可能被包含；反過來說，如果您人在美國，但手機的地區與時區都設成其他地方，本遊戲就判斷不到。</li>
+        <li><strong>只在手機上判斷：</strong>本遊戲只讀取手機上的地區設定與系統時區，不需要位置權限，做這個判斷時不會查詢 IP 位址，也不會為此另外連網。</li>
+        <li><strong>手機上存的資料：</strong>手機上只會存一個 <code>gad_rdp</code> 標記，供 Google AdMob SDK 讀取。每次啟動本遊戲都會重新判斷，不在範圍內時會移除這個標記。</li>
+        <li><strong>仍會收集資料：</strong>受限資料處理不等於不收集資料，Google AdMob SDK 仍可能收集本節上方列出的資料，包括廣告 ID。</li>
+      </ul>
+      <p><strong>其他地區：</strong>不在上述範圍的裝置照本節其他說明處理，Google 可能依廣告 ID 顯示個人化廣告。本遊戲沒有廣告同意畫面（例如 Google 的 UMP 同意流程），正式版不在歐洲經濟區（EEA）、英國與瑞士上架。</p>
       <p><strong>傳輸安全：</strong>Google AdMob SDK 收集的資料在傳輸過程中會加密（TLS）。</p>
       <p><strong>開發者的角色：</strong>上述資料由 Google 依其政策處理。Napbit Studio 不會另外收集或保存這些資料，也不會把您的遊戲存檔或本機遊玩統計提供給 Google AdMob。</p>
       <p><strong>Google 如何使用資料：</strong>請參閱 Google 的說明頁「<a href="https://policies.google.com/technologies/partner-sites" rel="noopener noreferrer">Google 如何運用來自採用 Google 服務的網站和應用程式的資訊</a>」（How Google uses information from sites or apps that use our services），以及 <a href="https://policies.google.com/privacy" rel="noopener noreferrer">Google 隱私權政策</a>。</p>
@@ -211,7 +220,16 @@
         <li><strong>Device or other IDs:</strong> Such as the Android advertising ID, the app set ID, and, if applicable, other identifiers related to accounts signed in on the device.</li>
       </ul>
       <p><strong>Purposes:</strong> Advertising, analytics, and fraud prevention.</p>
-      <p><strong>Personalized ads:</strong> Google may show personalized ads based on your advertising ID. You can reset or disable your advertising ID at any time in your device settings; see "Resetting or disabling your advertising ID" at the end of this section.</p>
+      <p><strong>Personalized ads:</strong> Google may show personalized ads based on your advertising ID (except on devices that may be in the United States; see "<a href="#en-rdp">Devices that may be in the United States (Restricted Data Processing)</a>" below). You can reset or disable your advertising ID at any time in your device settings; see "Resetting or disabling your advertising ID" at the end of this section.</p>
+      <p id="en-rdp"><strong>Devices that may be in the United States (Restricted Data Processing):</strong> If your device appears to be in the United States, the Game asks Google to apply Restricted Data Processing (RDP) to its ad requests. Under Restricted Data Processing, Google does not show personalized ads and processes the data as a service provider. For details, see Google's page "<a href="https://business.safety.google/rdp/" rel="noopener noreferrer">Restricted Data Processing</a>". Here is how it works:</p>
+      <ul>
+        <li><strong>How the Game decides:</strong> The Game requests Restricted Data Processing when your device's region setting is the United States, when its system time zone is between UTC−10 and UTC−4, or when the region or time zone setting cannot be read.</li>
+        <li><strong>Who is included:</strong> This check is deliberately broad, so devices in Canada, Mexico, and Central and South America in similar time zones may also be included. On the other hand, if you are in the United States but your phone's region and time zone are both set to somewhere else, the Game cannot tell.</li>
+        <li><strong>Checked on your phone only:</strong> The Game only reads your phone's region setting and system time zone. It does not need location permission, does not look up your IP address for this check, and does not make any extra network connection for it.</li>
+        <li><strong>What is stored on your phone:</strong> Only one marker, <code>gad_rdp</code>, is stored on your phone for the Google AdMob SDK to read. The Game checks again every time it starts and removes the marker if your device is no longer included.</li>
+        <li><strong>Data is still collected:</strong> Restricted Data Processing does not mean no data is collected. The Google AdMob SDK may still collect the data listed earlier in this section, including your advertising ID.</li>
+      </ul>
+      <p><strong>Other regions:</strong> Devices not included above are handled as described in the rest of this section, and Google may show personalized ads based on your advertising ID. The Game has no ad consent screen (such as Google's UMP consent flow), and the release version is not offered in the European Economic Area (EEA), the United Kingdom, or Switzerland.</p>
       <p><strong>Security in transit:</strong> Data collected by the Google AdMob SDK is encrypted in transit (TLS).</p>
       <p><strong>The developer's role:</strong> This data is processed by Google under its own policies. Napbit Studio does not separately collect or store it, and does not provide your save data or local play statistics to Google AdMob.</p>
       <p><strong>How Google uses data:</strong> Please see Google's page "<a href="https://policies.google.com/technologies/partner-sites" rel="noopener noreferrer">How Google uses information from sites or apps that use our services</a>" and the <a href="https://policies.google.com/privacy" rel="noopener noreferrer">Google Privacy Policy</a>.</p>
